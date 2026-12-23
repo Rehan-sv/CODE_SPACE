@@ -60,7 +60,7 @@ int dfs(int u)
 {
     visited[u] = 1;
 
-    for (int v = 0; v < n; v++)
+    for (int v = 0; v < n; v++) 
     {
         if (adj[u][v] == 1)
         {
