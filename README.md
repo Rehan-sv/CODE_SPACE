@@ -28,7 +28,7 @@ The most complete work in this repository:
 | **[CompassInt](CompassInt/)** | Desktop app that looks up an IP address or domain: location, open ports, WHOIS and DNS records | JavaScript, Electron |
 | **[Planetary habitat monitor](lunar/Planetary_Habitat_LCD_Bottom_Right_final/)** | Simulated space habitat with four subsystems, automatic responses and five live displays | Arduino Mega, Wokwi |
 | **[Smart city monitor](C_project/case_study.cpp)** | Street lights, waste bins, parking, traffic and fire alerts on one board | Raspberry Pi Pico, C++ |
-| **[Keyword scanner](DSA/casestudy/trie.py)** | Finds many words in one pass over a text with the Aho-Corasick algorithm | Python |
+| **[Keyword scanner](DSA/casestudy/trie.py)** | Finds many words in one pass over a text with the Aho-Corasick algorithm. A [team project](https://github.com/abhijal07/aho-corasick-cybersecurity-scanner) | Python |
 | **[Browser history](DSA/template/Browser.py)** | Back, forward, search and delete, built on a linked list | Python |
 
 Projects with a repository of their own:
@@ -88,5 +88,5 @@ some topics were solved more than once. The projects under [Start here](#start-h
 
 ## Author
 
-**Rehan SV**, Computer Science and Engineering, Amrita Vishwa Vidyapeetham
+**Rehan SV**, Computer Science and Engineering, Amrita Vishwa Vidyapeetham<br />
 [GitHub](https://github.com/Rehan-sv) · [LinkedIn](https://www.linkedin.com/in/rehan-sv/)
