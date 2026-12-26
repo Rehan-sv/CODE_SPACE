@@ -2,7 +2,7 @@
 
 > **An open-source OSINT & IP Intelligence desktop application built with Electron.**
 
-CompassInt is a forensic investigation dashboard that lets you analyse any IP address or domain in seconds. It visualises geolocation on an interactive map, simulates a traceroute, scores threat level, and runs OSINT lookups — all from a sleek dark-mode desktop app.
+CompassInt is a forensic investigation dashboard that lets you analyse any IP address or domain in seconds. It shows the location on a map, scores the threat level, and looks up open ports, WHOIS and DNS records, all in one dark-mode desktop app.
 
 ---
 
@@ -11,13 +11,13 @@ CompassInt is a forensic investigation dashboard that lets you analyse any IP ad
 | Module | Description |
 |---|---|
 | 🌍 **IP Geolocation** | Country, region, city, coordinates, timezone, ZIP via ip-api.com |
-| 🗺️ **Interactive Map** | Dark-tile Leaflet map with animated route arcs and pulse markers |
-| 📡 **Traceroute Simulation** | Haversine-based hop generation with realistic latency estimates |
+| 🗺️ **Interactive Map** | Leaflet map with an animated route line and markers |
+| 📡 **Route Simulation** | Simulated hops and estimated latency, based on distance. Not a real traceroute |
 | ⚠️ **Risk Assessment** | Threat scoring (0–100) based on country, ISP, proxy/VPN, hosting flags |
 | 🔍 **Shodan InternetDB** | Free port/CVE/hostname lookups — no API key needed |
 | 📋 **WHOIS / RDAP** | Registrar, creation date, expiry for domains; org/netRange for IPs |
 | 🧬 **DNS Forensics** | A, AAAA, MX, NS, TXT record analysis for domain targets |
-| 🕵️ **AI Investigator** | Contextual AI assistant that summarises each investigation |
+| 🕵️ **Investigator chat** | Rule-based assistant that summarises each investigation. It does not call a language model |
 | 📜 **Investigation Timeline** | Chronological log of every action taken during a session |
 | 📤 **Export** | Download full reports as `.json` or `.txt` |
 
@@ -25,7 +25,7 @@ CompassInt is a forensic investigation dashboard that lets you analyse any IP ad
 
 ## 🖥️ Screenshots
 
-> *Run the app to see it in action — `npm start`*
+<img src="docs/investigator.png" width="420" alt="CompassInt's Investigator panel after a github.com lookup: open ports, mail servers and name servers" />
 
 ---
 
@@ -40,8 +40,8 @@ CompassInt is a forensic investigation dashboard that lets you analyse any IP ad
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/CompassInt.git
-cd CompassInt
+git clone https://github.com/Rehan-sv/CODE_SPACE.git
+cd CODE_SPACE/CompassInt
 
 # Install dependencies
 npm install
@@ -63,10 +63,10 @@ This launches CompassInt as a native desktop window via Electron.
 2. Press **Enter** or click **Investigate**.
 3. CompassInt will:
    - Resolve and geolocate the target
-   - Draw a traceroute arc from your location to the target
+   - Draw a simulated route from your location to the target
    - Score the threat level
    - Run Shodan InternetDB, WHOIS/RDAP, and (for domains) DNS lookups
-   - Feed all data to the AI Investigator for a natural-language summary
+   - Explain the findings in plain words in the Investigator panel
 4. Use the **Export JSON** or **Export TXT** buttons to save the full report.
 
 ### Keyboard Shortcuts
@@ -85,7 +85,7 @@ CompassInt/
 ├── index.html          # App shell & UI layout
 ├── style.css           # Dark-mode design system
 ├── main.js             # Electron main process
-├── app.js              # Core application engine (map, routing, risk, exports)
+├── app.js              # Core application engine (map, route, risk, exports)
 ├── modules.js          # OSINT modules (Shodan, WHOIS, AI Investigator, Timeline)
 ├── osint-modules.js    # Additional OSINT helpers
 ├── forensic-modules.js # DNS forensic analysis module
@@ -101,11 +101,11 @@ CompassInt/
 |---|---|---|
 | [ip-api.com](http://ip-api.com) | IP geolocation (free tier) | ❌ No |
 | [Shodan InternetDB](https://internetdb.shodan.io) | Port & CVE data | ❌ No |
-| [RDAP (ARIN/IANA)](https://rdap.arin.net) | WHOIS for IPs & domains | ❌ No |
-| [Cloudflare DNS-over-HTTPS](https://1.1.1.1/dns-query) | DNS record lookups | ❌ No |
-| [CARTO Basemaps](https://carto.com/) | Dark map tiles | ❌ No |
+| [RDAP](https://rdap.org) | WHOIS for IPs & domains | ❌ No |
+| [Google Public DNS](https://dns.google) | DNS record lookups | ❌ No |
+| [CARTO Basemaps](https://carto.com/) | Dark map tiles | ⚠️ Yes, now required |
 
-> ℹ️ All APIs used are **free and require no registration** for standard use.
+> ℹ️ The lookups need no registration. CARTO recently began asking for an API key, so the map background shows an "API key required" mark until one is added. Markers and the route line still work.
 
 ---
 
@@ -129,4 +129,4 @@ This project is licensed under the **MIT License** — see [LICENSE](LICENSE) fo
 
 ## 📬 Contact
 
-Have a question or suggestion? Open an [issue](https://github.com/your-username/CompassInt/issues) on GitHub.
+Have a question or suggestion? Open an [issue](https://github.com/Rehan-sv/CODE_SPACE/issues) on GitHub.

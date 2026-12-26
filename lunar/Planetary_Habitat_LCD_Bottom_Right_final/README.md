@@ -1,64 +1,59 @@
-# Planetary Habitat - Multi Dashboard Edition
+# Planetary Habitat Monitor
 
-This version keeps the project simple but shows all important values at the same time.
+**A simulated space habitat that watches itself.** Four subsystems read their sensors, react on their own, and
+report to a central display. Built for the Arduino Mega and the [Wokwi](https://wokwi.com) simulator.
 
-## Main improvement
-There are now **5 separate 20x4 LCD dashboards**:
+## What it monitors
 
-1. Central Command - overall status of all four subsystems
-2. Environment - temperature, humidity, pressure, gas, radiation
-3. Life Support - soil, greenhouse temperature, water, oxygen, solar
-4. Safety - fire, SOS, gas and safety status
-5. Infrastructure - waste, parking, traffic and street-light status
+| Subsystem | Reads | Reacts with |
+|---|---|---|
+| **Environment** | Temperature, humidity, pressure, gas, radiation | Ventilation, air scrubber, alarm |
+| **Life support** | Soil, greenhouse temperature, light, water, oxygen, solar power | Irrigation, grow light, water pump, oxygen fan |
+| **Safety** | Fire button, SOS button, gas | Fire suppression, exhaust fan, emergency alarm |
+| **Infrastructure** | Bin level, parking space, traffic on two roads, daylight | Waste alarm, parking gate, stop and go lights, street light |
 
-There is **no page switching**. All LCDs update together every cycle.
+Each one is always **Normal**, **Warning** or **Danger**. Central command shows all four at once.
 
-## I2C addresses
-- Central: 0x27
-- Environment: 0x26
-- Life Support: 0x25
-- Safety: 0x24
-- Infrastructure: 0x23
+```mermaid
+flowchart LR
+    A["Environment"] --> M["Central command<br/>Arduino Mega"]
+    B["Life support"] --> M
+    C["Safety"] --> M
+    D["Infrastructure"] --> M
+    M --> L["Five 20×4 displays"]
+    M --> S["Master alarm<br/>and status lights"]
+```
 
-All LCDs share the same Arduino Mega I2C pins:
-- SDA -> pin 20
-- SCL -> pin 21
+## Five displays, no page switching
 
-The BMP180 also shares this I2C bus.
+All displays share one I2C bus (`SDA` pin 20, `SCL` pin 21):
 
-## Easy evaluator explanation
-"Each subsystem continuously reads its sensors and decides whether it is Normal, Warning or Danger. Its own LCD shows the live readings. The central LCD receives the four status values and shows the overall habitat condition."
+| Display | Address |
+|---|---|
+| Central command | `0x27` |
+| Environment | `0x26` |
+| Life support | `0x25` |
+| Safety | `0x24` |
+| Infrastructure | `0x23` |
 
-## Wokwi files
-- sketch.ino
-- diagram.json
-- libraries.txt
-- PIN_MAP.md
-- EXPLAIN_TO_EVALUATOR.md
+The displays refresh every two seconds, except Safety, which updates continuously. Fire, SOS, gas and
+radiation are also checked continuously, so an emergency does not wait for the next refresh.
 
+## Run it
 
-## Layout fix
-Water, Oxygen, and Solar sliders were moved to a second row so they are not blocked by vertical wires.
+1. Install the [Wokwi extension](https://docs.wokwi.com/vscode/getting-started) for VS Code.
+2. Open this folder, not the whole repository. The compiled program is already in `build/`.
+3. Run **Wokwi: Start Simulator**, then move the sliders and press the buttons.
 
-## Evaluator-friendly layout (reorganized)
-The circuit is now arranged as four visual zones so you do not need to scroll between a sensor and its readings:
+To compile it yourself, install the libraries in [`libraries.txt`](libraries.txt).
 
-- **Top-left:** Environment controls + Environment LCD
-- **Top-right:** Life Support controls + Life Support LCD
-- **Bottom-left:** Safety controls + Safety LCD
-- **Bottom-right:** Infrastructure controls + Infrastructure LCD
-- **Center:** Arduino Mega + Central Command LCD + master habitat indicators
+## Files
 
-This is only a visual layout improvement. The sensor pin mapping, LCD addresses, and program logic are unchanged.
+| File | Purpose |
+|---|---|
+| [`Planetary_Habitat_LCD_Bottom_Right.ino`](Planetary_Habitat_LCD_Bottom_Right.ino) | The program |
+| [`diagram.json`](diagram.json) | The circuit |
+| [`PIN_MAP.md`](PIN_MAP.md) | Every pin and what it connects to |
+| [`EXPLAIN_TO_EVALUATOR.md`](EXPLAIN_TO_EVALUATOR.md) | Short spoken explanation of the project |
 
-
-## Left-side gap optimized layout
-Section 3 (Safety & Emergency) has been moved upward into the empty space below Section 1. The rest of the circuit remains at the evaluator-friendly scale and position.
-
-
-## All LCDs Visible Layout
-This version keeps the overall project layout but moves the infrastructure LCD upward so all LCD dashboards fit within one main viewing area more easily.
-
-
-## Bottom-right Infrastructure LCD Layout
-The Infrastructure Dashboard LCD has been moved to the bottom-right of the main visible Wokwi viewport, aligned vertically with the Safety Dashboard LCD on the bottom-left.
+Made as a group project. The other folders in [`lunar`](../) are earlier versions.
