@@ -113,6 +113,8 @@ html, body {
 }
 /* Remove leaflet default outlines */
 .leaflet-container { background: var(--bg-deep) !important; font-family: var(--font-sans) !important; }
+/* Turn the light OpenStreetMap tiles into a dark map */
+.dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.35); }
 .leaflet-control-zoom { display: none !important; }
 .leaflet-control-attribution { 
     background: rgba(0,0,0,0.5) !important; 

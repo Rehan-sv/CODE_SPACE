@@ -67,12 +67,13 @@
             worldCopyJump: true
         });
 
-        // Dark Matter tile layer (CARTO)
+        // OpenStreetMap tiles need no API key. style.css darkens them to match the theme.
         tileLayer = L.tileLayer(
-            'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
             {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
-                subdomains: 'abcd',
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                className: 'dark-tiles',
+                updateWhenZooming: false, // fewer tile requests during the fly-to animation
                 maxZoom: 19
             }
         ).addTo(map);
@@ -138,6 +139,11 @@
     }
 
     // ─────────── Risk Assessment ───────────
+    // "tor" must be a whole word, or it also matches names such as "Toronto" and "storage"
+    function mentionsKeyword(text, keyword) {
+        return keyword === 'tor' ? /\btor\b/.test(text) : text.includes(keyword);
+    }
+
     function assessRisk(data) {
         let score = 0;
         let reasons = [];
@@ -154,7 +160,7 @@
         const combined = ispLower + ' ' + orgLower;
 
         for (const keyword of SUSPICIOUS_ISPS) {
-            if (combined.includes(keyword)) {
+            if (mentionsKeyword(combined, keyword)) {
                 score += 20;
                 reasons.push(`Suspicious ISP/Hosting: ${keyword}`);
                 break;

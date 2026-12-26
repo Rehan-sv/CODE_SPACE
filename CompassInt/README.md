@@ -103,9 +103,9 @@ CompassInt/
 | [Shodan InternetDB](https://internetdb.shodan.io) | Port & CVE data | ❌ No |
 | [RDAP](https://rdap.org) | WHOIS for IPs & domains | ❌ No |
 | [Google Public DNS](https://dns.google) | DNS record lookups | ❌ No |
-| [CARTO Basemaps](https://carto.com/) | Dark map tiles | ⚠️ Yes, now required |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Map tiles | ❌ No |
 
-> ℹ️ The lookups need no registration. CARTO recently began asking for an API key, so the map background shows an "API key required" mark until one is added. Markers and the route line still work.
+> ℹ️ All of these are free and need no registration.
 
 ---
 
